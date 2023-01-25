@@ -142,6 +142,7 @@ jobs:
                         pytest=7 ^
                         pytest-xdist ^
                         python=%PYTHON_VERSION% ^
+<<<<<<< HEAD
                         dftd3-python=0.6.0 ^
                         gcp-correction ^
                         gau2grid ^
@@ -151,6 +152,16 @@ jobs:
                         qcengine ^
                         pydantic=1.10.13 ^
                         optking ^
+=======
+                        psi4/label/dev::dftd3 ^
+                        psi4/label/dev::gcp ^
+                        conda-forge::gau2grid ^
+                        conda-forge::libxc ^
+                        psi4/label/testing::libint2 ^
+                        conda-forge::qcelemental ^
+                        conda-forge::qcengine=0.26.0 ^
+                        conda-forge::optking ^
+>>>>>>> 4e59ec279 (deal with no hessian ints)
                         scipy
           which anaconda
           conda list

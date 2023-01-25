@@ -98,6 +98,7 @@ jobs:
     displayName: "Add Conda to PATH"
 
   - bash: |
+<<<<<<< HEAD
       conda install pyyaml -c conda-forge
       conda/psi4-path-advisor.py \
         env \
@@ -119,6 +120,28 @@ jobs:
       echo "\n<<<  env_p4env.yaml  >>>\n"
       cat env_p4env.yaml
       conda env create -n p4env -f env_p4env.yaml
+=======
+      conda create -q \
+        -n p4env \
+        python=$PYTHON_VER \
+        psi4/label/dev::gau2grid \
+        psi4/label/testing::libint2=2.7.2=h2fe1556_0 \
+        psi4/label/dev::libxc=5 \
+        psi4/label/dev::dftd3 \
+        psi4/label/dev::gcp \
+        psi4/label/dev::pybind11-headers \
+        blas=*=mkl \
+        mkl-include \
+        networkx \
+        pytest>=7.0.1 \
+        eigen \
+        pytest-xdist \
+        msgpack-python \
+        conda-forge::qcelemental \
+        conda-forge::qcengine=0.26.0 \
+        conda-forge::optking \
+        scipy
+>>>>>>> b19e8ced7 (next steps for Linux)
       source activate p4env
       conda info
       conda list

@@ -1727,6 +1727,7 @@ void export_mints(py::module& m) {
         "Returns string with codes detailing the integral classes, angular momenta, and ordering \
         characteristics of the linked Libint2. Prefer the processed libint2_configuration function.");
 
+<<<<<<< HEAD
     m.def("libint2_solid_harmonics_ordering", []() {
             const std::string SHOrderingsList[] = {"null", "Standard", "Gaussian"};
             std::string sho = SHOrderingsList[int(libint2::solid_harmonics_ordering())];
@@ -1756,4 +1757,6 @@ void export_mints(py::module& m) {
     //        return cit;
     //    },
     //    "Citation blurb for Libint2");
+=======
+>>>>>>> 4e59ec279 (deal with no hessian ints)
 }

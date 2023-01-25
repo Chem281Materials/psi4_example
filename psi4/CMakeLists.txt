@@ -1,9 +1,14 @@
+<<<<<<< HEAD
 cmake_minimum_required(VERSION 3.19...4.0)
 cmake_policy(SET CMP0094 NEW)
 if (POLICY CMP0167)
     # L2 not prepared for BoostConfig instead of FindBoost
     cmake_policy(SET CMP0167 OLD)
 endif ()
+=======
+cmake_minimum_required(VERSION 3.15 FATAL_ERROR)
+cmake_policy(SET CMP0094 NEW)
+>>>>>>> b19e8ced7 (next steps for Linux)
 project(psi4-core
         LANGUAGES C CXX)
 # no Fortran in psi4-core proper, but language needs to be declared
@@ -65,7 +70,11 @@ endif()
 
 #  <<  Pybind11 & Python  >>
 find_package(Python 3.8 COMPONENTS Interpreter Development NumPy REQUIRED)
+<<<<<<< HEAD
 find_package( pybind11 2.6.2 CONFIG REQUIRED)  # edit in codedeps (fix spacing when even lower bound)
+=======
+find_package(pybind11 2.6.2 CONFIG REQUIRED)
+>>>>>>> b19e8ced7 (next steps for Linux)
 message(STATUS "${Cyan}Using pybind11${ColourReset}: ${pybind11_INCLUDE_DIR} (version ${pybind11_VERSION} for Py${Python_VERSION} and ${CMAKE_CXX_STANDARD})")
 message(STATUS "${Cyan}Using Python ${Python_VERSION_MAJOR}.${Python_VERSION_MINOR}${ColourReset}: ${Python_EXECUTABLE}")
 
@@ -172,6 +181,7 @@ else()
     message(STATUS "Disabled GauXC ${gauxc_DIR}")
 endif()
 
+<<<<<<< HEAD
 if(${ENABLE_gdma})
     # neither gdma nor pygdma actually needed c-side; runtime detection would
     #   do just as well. included for completeness and so gdma_PYMOD can be
@@ -180,7 +190,11 @@ if(${ENABLE_gdma})
     get_property(_loc TARGET gdma::pygdma PROPERTY LOCATION)
     message(STATUS "${Cyan}Found gdma${ColourReset}: ${_loc} (version ${gdma_VERSION})")
 else()
+<<<<<<< HEAD
     message(STATUS "Disabled gdma ${gdma_DIR}")
+=======
+    find_package(Libint2 CONFIG REQUIRED COMPONENTS sss CXX_ho impure_sh "eri_c4_d0_l${MAX_AM_ERI}" eri_c4_d1_l2 eri_c4_d2_l2 eri_c3_d0_l4 eri_c3_d1_l3 eri_c3_d2_l3 eri_c2_d0_l4 eri_c2_d1_l3 eri_c2_d2_l3 onebody_d0_l4 onebody_d1_l3 onebody_d2_l3)
+>>>>>>> b6949cf71 (solid harmonics use runtime switchable L2 and compile-time switchable psi4)
 endif()
 
 find_package(Libint2 2.8.1 CONFIG REQUIRED  # edit in codedeps
@@ -197,6 +211,33 @@ find_package(Libint2 2.8.1 CONFIG REQUIRED  # edit in codedeps
 get_property(_loc TARGET Libint2::int2 PROPERTY LOCATION)
 # defer until upstream provides full-dress targets get_property(Libint2_VERSION TARGET Libint2::int2 PROPERTY Libint2_VERSION)
 # defer until upstream provides full-dress targets get_property(Libint2_MAX_AM_ERI TARGET Libint2::int2 PROPERTY Libint2_MAX_AM_ERI)
+=======
+if(${ENABLE_Libint1t})
+find_package(Libint 1.2.0 CONFIG REQUIRED COMPONENTS ${MAX_AM_ERI})
+get_property(_loc TARGET Libint::int PROPERTY LOCATION)
+list(APPEND _addons ${_loc})
+message(STATUS "${Cyan}Using Libint ${Libint_MAX_AM_ERI}${ColourReset}: ${_loc} (version ${Libint_VERSION})")
+endif()
+
+find_package(
+  Libint2
+  2.7.2
+  CONFIG
+  REQUIRED
+  COMPONENTS
+    sss
+    CXX_ho
+    impure_sh
+    "eri_c4_d0_l${MAX_AM_ERI}" eri_c3_d0_l4 eri_c2_d0_l4 onebody_d0_l4
+     eri_c4_d1_l2              eri_c3_d1_l3 eri_c2_d1_l3 onebody_d1_l3
+                                                         onebody_d2_l3
+  OPTIONAL_COMPONENTS
+     eri_c4_d2_l2              eri_c3_d2_l3 eri_c2_d2_l3
+  )
+get_property(_loc TARGET Libint2::int2 PROPERTY LOCATION)
+get_property(Libint2_VERSION_ver TARGET Libint2::int2 PROPERTY Libint2_VERSION)
+get_property(Libint2_MAX_AM_ERI TARGET Libint2::int2 PROPERTY Libint2_MAX_AM_ERI)
+>>>>>>> b19e8ced7 (next steps for Linux)
 list(APPEND _addons ${_loc})
 message(STATUS "${Cyan}Using Libint2 ${Libint2_MAX_AM_ERI}${ColourReset}: ${_loc} (version ${Libint2_VERSION})")
 
@@ -236,7 +277,11 @@ else()
     message(STATUS "Disabled BrianQC ${BrianQC_DIR}")
 endif()
 
+<<<<<<< HEAD
 find_package(Libxc 7.0.0 COMPONENTS C CONFIG QUIET)  # edit in codedeps
+=======
+find_package(Libxc 6.0.0 CONFIG QUIET COMPONENTS C)
+>>>>>>> b6949cf71 (solid harmonics use runtime switchable L2 and compile-time switchable psi4)
 if(NOT ${Libxc_FOUND})
     find_package( Libxc 6.1.0 COMPONENTS C CONFIG REQUIRED)
 endif()

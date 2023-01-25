@@ -33,13 +33,21 @@ __all__ = [
     "cubeprop",
     "get_memory",
     "libint2_configuration",
+<<<<<<< HEAD
     "libint2_print_out",
+=======
+>>>>>>> 4e59ec279 (deal with no hessian ints)
     "oeprop",
     "set_memory",
 ]
 
 import os
 import re
+<<<<<<< HEAD
+=======
+import sys
+import warnings
+>>>>>>> 4e59ec279 (deal with no hessian ints)
 from typing import Dict, List, Union
 
 from psi4 import core
@@ -74,7 +82,11 @@ def oeprop(wfn: core.Wavefunction, *args: List[str], **kwargs):
     if 'title' in kwargs:
         oe.set_title(kwargs['title'])
     for prop in args:
+<<<<<<< HEAD
         oe.add(prop.upper())
+=======
+        oe.add(prop)
+>>>>>>> 4e59ec279 (deal with no hessian ints)
 
         # If we're doing MBIS, we want the free-atom volumes
         # in order to compute volume ratios,
@@ -346,6 +358,7 @@ def libint2_configuration() -> Dict[str, List[int]]:
         `{'eri': [5, 4, 3], 'eri2': [6, 5, 4], 'eri3': [6, 5, 4], 'onebody': [6, 5, 4]}`
 
     """
+<<<<<<< HEAD
     if "eri_c4_d0_l2" in core._libint2_configuration():
         return _l2_config_style_eri_c4()
     elif "eri_dddd_d0" in core._libint2_configuration():
@@ -382,6 +395,8 @@ def _l2_config_style_eri_llll():
 
 
 def _l2_config_style_eri_c4():
+=======
+>>>>>>> 4e59ec279 (deal with no hessian ints)
     skel = {"onebody_": [], "eri_c4_": [], "eri_c3_": [], "eri_c2_": []}
 
     for itm in core._libint2_configuration().split(";"):
@@ -405,6 +420,7 @@ def _l2_config_style_eri_c4():
     skel["eri3"] = skel.pop("eri_c3_")
     skel["eri2"] = skel.pop("eri_c2_")
     return skel
+<<<<<<< HEAD
 
 
 def libint2_print_out() -> None:
@@ -418,3 +434,5 @@ def libint2_print_out() -> None:
     # excluding sph_emultipole
     core.print_out(f"    Solid Harmonics ordering:            {core.libint2_solid_harmonics_ordering()}\n")
 
+=======
+>>>>>>> 4e59ec279 (deal with no hessian ints)
