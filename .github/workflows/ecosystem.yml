@@ -549,7 +549,13 @@ jobs:
       # Win runs out of memory on the geometric mp2(conv) tests, so run them with less parallelism
     - name: Test Addons with Pytest (geomeTRIC)
       working-directory: ./objdir
+<<<<<<< HEAD
       run: PYTHONPATH=stage/lib pytest --cache-clear -v -rws --durations=50 --durations-min=40 --strict-markers --color yes -n 2 -m "geometric" stage/lib/psi4/tests/
+=======
+      # "not d2ints" allows Windows accessing c-f L2 to pass
+      # (1st entry PYTHONPATH) need to find the Psi4 module
+      run: PYTHONPATH=stage/lib pytest --cache-clear -v -rws --durations=50 --durations-min=40 --strict-markers --color yes -n auto -m "addon and not long and not d2ints" stage/lib/psi4/tests/
+>>>>>>> c153ffaf6 (allow d2-less eri to pass tests)
 
     - name: Test Addons with Pytest
       working-directory: ./objdir
