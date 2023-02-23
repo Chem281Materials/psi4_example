@@ -126,9 +126,14 @@ jobs:
                         anaconda-project ^
                         anaconda-client ^
                         conda-build ^
+<<<<<<< HEAD
                         m2-sed ^
                         eigen ^
                         libboost-headers ^
+=======
+                        conda-forge::eigen ^
+                        boost-cpp ^
+>>>>>>> eb37f4396 (forgot boost again)
                         conda-verify ^
                         intel-openmp=%MKL_VERSION% ^
                         mkl-devel=%MKL_VERSION% ^
