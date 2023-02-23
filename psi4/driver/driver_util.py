@@ -371,8 +371,12 @@ def highest_analytic_derivative_available(method: str,
     if dertype == 2 and p4util.libint2_configuration()["eri"][2] is None:
         dertype = 1
         proc_messages[2] = {"method": method, "blame": "Libint2 build"}
+<<<<<<< HEAD
         core.print_out("  Warning: Analytical Hessians not available with this Libint2 library. Falling back to finite difference. Setting `points=5` may be needed for precision.")
 >>>>>>> 4e59ec279 (deal with no hessian ints)
+=======
+        #core.print_out("  Warning: Analytical Hessians not available with this Libint2 library. Falling back to finite difference. Setting `points=5` may be needed for precision.\n")
+>>>>>>> 7062d3270 (another testing fix)
 
     return dertype, proc_messages
 

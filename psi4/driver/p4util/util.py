@@ -34,9 +34,13 @@ __all__ = [
     "get_memory",
     "libint2_configuration",
 <<<<<<< HEAD
+<<<<<<< HEAD
     "libint2_print_out",
 =======
 >>>>>>> 4e59ec279 (deal with no hessian ints)
+=======
+    "libint2_print_out",
+>>>>>>> 7062d3270 (another testing fix)
     "oeprop",
     "set_memory",
 ]
@@ -421,18 +425,32 @@ def _l2_config_style_eri_c4():
     skel["eri2"] = skel.pop("eri_c2_")
     return skel
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 7062d3270 (another testing fix)
 
 
 def libint2_print_out() -> None:
     ams = libint2_configuration()
+<<<<<<< HEAD
     core.print_out("   => Libint2 <=\n\n");
     # when L2 is pure cmake core.print_out(core.libint2_citation());
+=======
+    # excluding sph_emultipole
+    sho = {1: 'standard', 2: 'gaussian'}[core._libint2_solid_harmonics_ordering()]
+    core.print_out("   => Libint2 <=\n\n");
+>>>>>>> 7062d3270 (another testing fix)
 
     core.print_out(f"    Primary   basis highest AM E, G, H:  {', '.join(('-' if d is None else str(d)) for d in ams['eri'])}\n")
     core.print_out(f"    Auxiliary basis highest AM E, G, H:  {', '.join(('-' if d is None else str(d)) for d in ams['eri3'])}\n")
     core.print_out(f"    Onebody   basis highest AM E, G, H:  {', '.join(('-' if d is None else str(d)) for d in ams['onebody'])}\n")
+<<<<<<< HEAD
     # excluding sph_emultipole
     core.print_out(f"    Solid Harmonics ordering:            {core.libint2_solid_harmonics_ordering()}\n")
 
 =======
 >>>>>>> 4e59ec279 (deal with no hessian ints)
+=======
+    core.print_out(f"    Solid Harmonics ordering:            {sho}\n")
+
+>>>>>>> 7062d3270 (another testing fix)

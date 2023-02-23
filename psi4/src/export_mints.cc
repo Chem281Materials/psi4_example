@@ -1728,6 +1728,7 @@ void export_mints(py::module& m) {
         characteristics of the linked Libint2. Prefer the processed libint2_configuration function.");
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     m.def("libint2_solid_harmonics_ordering", []() {
             const std::string SHOrderingsList[] = {"null", "Standard", "Gaussian"};
             std::string sho = SHOrderingsList[int(libint2::solid_harmonics_ordering())];
@@ -1759,4 +1760,19 @@ void export_mints(py::module& m) {
     //    "Citation blurb for Libint2");
 =======
 >>>>>>> 4e59ec279 (deal with no hessian ints)
+=======
+    m.def("_libint2_solid_harmonics_ordering", []() {
+            libint2::initialize();
+#if psi4_SHGSHELL_ORDERING == LIBINT_SHGSHELL_ORDERING_STANDARD
+            libint2::set_solid_harmonics_ordering(libint2::SHGShellOrdering_Standard);
+#elif psi4_SHGSHELL_ORDERING == LIBINT_SHGSHELL_ORDERING_GAUSSIAN
+            libint2::set_solid_harmonics_ordering(libint2::SHGShellOrdering_Gaussian);
+#else
+#  error "unknown value of macro psi4_SHGSHELL_ORDERING"
+#endif
+            auto sho = int(libint2::solid_harmonics_ordering());
+            libint2::finalize();
+            return sho;
+          }, "Libint2 SH setting");
+>>>>>>> 7062d3270 (another testing fix)
 }
