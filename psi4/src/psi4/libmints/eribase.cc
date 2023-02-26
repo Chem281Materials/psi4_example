@@ -77,6 +77,7 @@ Libint2TwoElectronInt::Libint2TwoElectronInt(const IntegralFactory *integral, in
     libint2::initialize(libint2::SHGShellOrdering_Gaussian);
 =======
 
+<<<<<<< HEAD
     libint2::initialize();
 #if psi4_SHGSHELL_ORDERING == LIBINT_SHGSHELL_ORDERING_STANDARD
     libint2::set_solid_harmonics_ordering(libint2::SHGShellOrdering_Standard);
@@ -88,6 +89,8 @@ Libint2TwoElectronInt::Libint2TwoElectronInt(const IntegralFactory *integral, in
 #endif
 >>>>>>> b6949cf71 (solid harmonics use runtime switchable L2 and compile-time switchable psi4)
 
+=======
+>>>>>>> a66df1862 (centralize libint2 initialize/finalize)
     // Make sure there's enough space for the sieve generation.  This array is used to return an array of
     // zeros back to the caller if libint2 gave us nullptr, so the caller doesn't have to check.
     size_t sieve_size = std::max(basis1()->max_function_per_shell() * basis2()->max_function_per_shell() *
@@ -205,6 +208,11 @@ void Libint2TwoElectronInt::initialize_sieve() {
     }
 }
 
+<<<<<<< HEAD
+=======
+Libint2TwoElectronInt::~Libint2TwoElectronInt() {}
+
+>>>>>>> a66df1862 (centralize libint2 initialize/finalize)
 size_t Libint2TwoElectronInt::compute_shell(const AOShellCombinationsIterator &shellIter) {
     return compute_shell(shellIter.p(), shellIter.q(), shellIter.r(), shellIter.s());
 }

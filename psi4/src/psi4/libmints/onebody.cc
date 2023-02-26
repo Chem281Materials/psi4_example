@@ -165,6 +165,7 @@ OneBodyAOInt::OneBodyAOInt(std::vector<SphericalTransform> &spherical_transforms
     auto threshold = Process::environment.options.get_double("INTS_TOLERANCE");
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 #if LIBINT2_SHGAUSS_ORDERING == LIBINT_SHGSHELL_ORDERING_STANDARD
     libint2::initialize(libint2::SHGShellOrdering_Standard);
@@ -181,11 +182,12 @@ OneBodyAOInt::OneBodyAOInt(std::vector<SphericalTransform> &spherical_transforms
 #  error "unknown value of macro psi4_SHGSHELL_ORDERING"
 #endif
 >>>>>>> b6949cf71 (solid harmonics use runtime switchable L2 and compile-time switchable psi4)
+=======
+>>>>>>> a66df1862 (centralize libint2 initialize/finalize)
     shellpairs_ = build_shell_pair_list_no_spdata(bs1, bs2, threshold);
 }
 
 OneBodyAOInt::~OneBodyAOInt() {
-    libint2::finalize();
     delete[] tformbuf_;
     delete[] target_;
 }

@@ -1729,6 +1729,7 @@ void export_mints(py::module& m) {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     m.def("libint2_solid_harmonics_ordering", []() {
             const std::string SHOrderingsList[] = {"null", "Standard", "Gaussian"};
             std::string sho = SHOrderingsList[int(libint2::solid_harmonics_ordering())];
@@ -1775,4 +1776,8 @@ void export_mints(py::module& m) {
             return sho;
           }, "Libint2 SH setting");
 >>>>>>> 7062d3270 (another testing fix)
+=======
+    m.def("_libint2_solid_harmonics_ordering", []() { return int(libint2::solid_harmonics_ordering()); },
+        "Libint2 SH setting");
+>>>>>>> a66df1862 (centralize libint2 initialize/finalize)
 }

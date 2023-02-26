@@ -49,6 +49,7 @@ ThreeCenterOverlapInt::ThreeCenterOverlapInt(std::shared_ptr<BasisSet> bs1, std:
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 #if LIBINT2_SHGAUSS_ORDERING == LIBINT_SHGSHELL_ORDERING_STANDARD
     libint2::initialize(libint2::SHGShellOrdering_Standard);
@@ -66,12 +67,14 @@ ThreeCenterOverlapInt::ThreeCenterOverlapInt(std::shared_ptr<BasisSet> bs1, std:
 #endif
 
 >>>>>>> b6949cf71 (solid harmonics use runtime switchable L2 and compile-time switchable psi4)
+=======
+>>>>>>> a66df1862 (centralize libint2 initialize/finalize)
     // set engine precision to 0.0 to disable primitive screening
     engine0_ = std::make_unique<libint2::Engine>(libint2::Operator::delta, max_nprim, max_am, 0, 0.0);
     buffers_.resize(1);
 }
 
-ThreeCenterOverlapInt::~ThreeCenterOverlapInt() { libint2::finalize(); }
+ThreeCenterOverlapInt::~ThreeCenterOverlapInt() {}
 
 std::shared_ptr<BasisSet> ThreeCenterOverlapInt::basis1() { return bs1_; }
 

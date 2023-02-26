@@ -76,12 +76,18 @@ if(MSVC)
 endif()
 target_link_libraries(core PRIVATE l2export)
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> a66df1862 (centralize libint2 initialize/finalize)
 target_compile_definitions(core
   PRIVATE
     psi4_SHGSHELL_ORDERING=${psi4_SHGSHELL_ORDERING}
   )
+<<<<<<< HEAD
 =======
 >>>>>>> 7062d3270 (another testing fix)
+=======
+>>>>>>> a66df1862 (centralize libint2 initialize/finalize)
 target_compile_definitions(l2export
   PRIVATE
     psi4_SHGSHELL_ORDERING=${psi4_SHGSHELL_ORDERING}
