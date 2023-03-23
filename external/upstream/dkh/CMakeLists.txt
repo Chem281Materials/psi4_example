@@ -1,5 +1,9 @@
 if(${ENABLE_dkh})
+<<<<<<< HEAD
     find_package(dkh 1.2 CONFIG QUIET)  # edit in codedeps
+=======
+    find_package(dkh 1.2 CONFIG) # QUIET)
+>>>>>>> d44d8dab7 (dkh collection)
 
     if(${dkh_FOUND})
         get_property(_loc TARGET dkh::dkh PROPERTY LOCATION)
@@ -22,7 +26,12 @@ if(${ENABLE_dkh})
 
         ExternalProject_Add(dkh_external
             DEPENDS lapack_external
+<<<<<<< HEAD
             URL https://github.com/psi4/dkh/archive/3ba0128.tar.gz  # v1.2+  # edit in codedeps
+=======
+            #URL https://github.com/psi4/dkh/archive/v1.2.tar.gz
+            URL https://github.com/psi4/dkh/archive/cmake.tar.gz
+>>>>>>> d44d8dab7 (dkh collection)
             UPDATE_COMMAND ""
             CMAKE_ARGS -DCMAKE_INSTALL_PREFIX=${STAGED_INSTALL_PREFIX}
                        -DCMAKE_BUILD_TYPE=${CMAKE_BUILD_TYPE}
@@ -37,7 +46,11 @@ if(${ENABLE_dkh})
                        -DBUILD_FPIC=${BUILD_FPIC}
                        -DENABLE_GENERIC=${ENABLE_GENERIC}
                        -DLIBC_INTERJECT=${LIBC_INTERJECT}
+<<<<<<< HEAD
                        -DTargetLAPACK_DIR=${TargetLAPACK_DIR}
+=======
+                       -DTargetLAPACK_DIR=${STAGED_INSTALL_PREFIX}/share/cmake/TargetLAPACK
+>>>>>>> d44d8dab7 (dkh collection)
                        -DCMAKE_OSX_DEPLOYMENT_TARGET=${CMAKE_OSX_DEPLOYMENT_TARGET}
                        -DCMAKE_OSX_SYSROOT=${CMAKE_OSX_SYSROOT}
                        -DCMAKE_POLICY_VERSION_MINIMUM=3.5
