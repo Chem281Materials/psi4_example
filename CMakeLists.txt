@@ -143,7 +143,11 @@ option(ENABLE_BrianQC "Enables the BrianQC GPU module (requires CUDA; requires s
 # These options are relevant to pasture, expert only
 option(ENABLE_ccsort "Enables ccsort plugin installed from psi4pasture" OFF)
 option(ENABLE_transqt2 "Enables transqt2 plugin installed from psi4pasture" OFF)
+<<<<<<< HEAD
 option(psi4_SKIP_ENABLE_Fortran "Suppress enabling Fortran language even when Fortran addons enabled. Use when only linking pre-built, not compiling addon code." OFF)
+=======
+option(psi4_SKIP_ENABLE_Fortran "Suppress enabling Fortran language even when Fortran addons enabled. Use when only linking pre-built, not compiling" OFF)
+>>>>>>> 8158e44ce (disable Fortran)
 
 # Append modules added to pasture as needed
 if(ENABLE_ccsort OR ENABLE_transqt2)
@@ -151,7 +155,11 @@ if(ENABLE_ccsort OR ENABLE_transqt2)
   message(STATUS "Enabling pasture plugins")
 endif()
 
+<<<<<<< HEAD
 if(ENABLE_gdma OR ENABLE_dkh OR ENABLE_PCMSolver)
+=======
+if(ENABLE_gdma OR ENABLE_dkh OR ENABLE_erd OR ENABLE_PCMSolver)
+>>>>>>> 8158e44ce (disable Fortran)
   if(psi4_SKIP_ENABLE_Fortran)
     message(STATUS "NOT Enabling Fortran")
   else()
@@ -159,6 +167,14 @@ if(ENABLE_gdma OR ENABLE_dkh OR ENABLE_PCMSolver)
     set(Fortran_ENABLED ON)  # communicate required languages with psi4-core
     message(STATUS "Enabling Fortran")
   endif()
+<<<<<<< HEAD
+=======
+endif()
+
+if(ENABLE_erd)
+    message(FATAL_ERROR "The Psi4/ERD interface is broken, probably since spring 2017. It's toast (comment this line to try), but disabling for now.")
+    message(WARNING "ERD will build, link, and run in Psi4 just fine. However, it has not been hooked into Psi4 in all roles, notably gradients, LRC DFT energies, and ESP. So upon activating through ``set integral_package erd``, known failures will be caught and halted, but perhaps other types not tested and identified will give *wrong* answers. Consider this your warning.")
+>>>>>>> 8158e44ce (disable Fortran)
 endif()
 
 ############################  Options: Build How?  #############################
