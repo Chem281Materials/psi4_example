@@ -1,9 +1,13 @@
 if(${ENABLE_dkh})
 <<<<<<< HEAD
+<<<<<<< HEAD
     find_package(dkh 1.2 CONFIG QUIET)  # edit in codedeps
 =======
     find_package(dkh 1.2 CONFIG) # QUIET)
 >>>>>>> d44d8dab7 (dkh collection)
+=======
+    find_package(dkh 1.2 CONFIG QUIET)
+>>>>>>> 3fb3e4ed6 (tidying)
 
     if(${dkh_FOUND})
         get_property(_loc TARGET dkh::dkh PROPERTY LOCATION)

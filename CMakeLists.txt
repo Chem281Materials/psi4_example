@@ -144,10 +144,14 @@ option(ENABLE_BrianQC "Enables the BrianQC GPU module (requires CUDA; requires s
 option(ENABLE_ccsort "Enables ccsort plugin installed from psi4pasture" OFF)
 option(ENABLE_transqt2 "Enables transqt2 plugin installed from psi4pasture" OFF)
 <<<<<<< HEAD
+<<<<<<< HEAD
 option(psi4_SKIP_ENABLE_Fortran "Suppress enabling Fortran language even when Fortran addons enabled. Use when only linking pre-built, not compiling addon code." OFF)
 =======
 option(psi4_SKIP_ENABLE_Fortran "Suppress enabling Fortran language even when Fortran addons enabled. Use when only linking pre-built, not compiling" OFF)
 >>>>>>> 8158e44ce (disable Fortran)
+=======
+option(psi4_SKIP_ENABLE_Fortran "Suppress enabling Fortran language even when Fortran addons enabled. Use when only linking pre-built, not compiling addon code." OFF)
+>>>>>>> 3fb3e4ed6 (tidying)
 
 # Append modules added to pasture as needed
 if(ENABLE_ccsort OR ENABLE_transqt2)
