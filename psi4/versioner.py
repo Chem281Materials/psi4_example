@@ -184,10 +184,14 @@ def reconcile_and_compute_version_output(quiet=False):
 
     cwd = os.path.dirname(os.path.abspath(__file__))
 <<<<<<< HEAD
+<<<<<<< HEAD
     if is_git_repo(cwd=cwd, extraneous_toplevel_patterns=["staged-recipes", "feedstock_root"]):
 =======
     if is_git_repo(cwd=cwd, extraneous_toplevel_patterns=["staged-recipes"]):
 >>>>>>> eb5f35655 (extend versioner for odd staged-recipes circs)
+=======
+    if is_git_repo(cwd=cwd, extraneous_toplevel_patterns=["staged-recipes", "feedstock_root"]):
+>>>>>>> 5b6faba85 (versioning in feedstocks)
         res.update(collect_version_input_from_git())
 
         # establish the default response
