@@ -88,6 +88,8 @@ psi4_add_module(lib mints sources)
 target_link_libraries(mints PRIVATE l2intf)
 target_compile_definitions(mints
   PRIVATE
+<<<<<<< HEAD
+<<<<<<< HEAD
     psi4_SHGSHELL_ORDERING=${psi4_SHGSHELL_ORDERING}
   )
 
@@ -102,6 +104,13 @@ if(_numcore LESS 5)
 else()
     set_property(TARGET l2intf PROPERTY JOB_POOL_COMPILE four_jobs)
 endif()
+=======
+    LIBINT2_SHGAUSS_ORDERING=${LIBINT2_SHGAUSS_ORDERING}
+=======
+    psi4_SHGSHELL_ORDERING=${psi4_SHGSHELL_ORDERING}
+>>>>>>> b19e8ced7 (next steps for Linux)
+  )
+>>>>>>> b6949cf71 (solid harmonics use runtime switchable L2 and compile-time switchable psi4)
 
 # Always linked-to external projects
 target_link_libraries(mints

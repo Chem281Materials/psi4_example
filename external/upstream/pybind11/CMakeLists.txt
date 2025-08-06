@@ -25,7 +25,11 @@ else()
     include(ExternalProject)
     message(STATUS "Suitable pybind11 could not be located, ${Magenta}Building pybind11${ColourReset} instead.")
     ExternalProject_Add(pybind11_external
+<<<<<<< HEAD
         URL https://github.com/pybind/pybind11/archive/v2.13.1.tar.gz  # edit in codedeps
+=======
+        URL https://github.com/pybind/pybind11/archive/v2.10.3.tar.gz
+>>>>>>> 7a9192e8f (does c-f win conda pkg work at all?)
         UPDATE_COMMAND ""
         CMAKE_ARGS -DCMAKE_INSTALL_PREFIX=${STAGED_INSTALL_PREFIX}
                    -DCMAKE_BUILD_TYPE=${CMAKE_BUILD_TYPE}

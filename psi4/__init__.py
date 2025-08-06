@@ -35,8 +35,43 @@ isort:skip_file
 # * some full paths are computed here using the prefix, but all outputs are relative to __file__, so relocatability preserved
 # * note that all path entities are directories except for "executable" that is a file
 import os
+<<<<<<< HEAD
+<<<<<<< HEAD
 from pathlib import Path
 psi4_module_loc = Path(__file__).resolve().parent
+<<<<<<< HEAD
+<<<<<<< HEAD
+=======
+=======
+from pathlib import Path
+>>>>>>> 779bf6382 (alt paths)
+psi4_module_loc = os.path.dirname(os.path.abspath(__file__))
+=======
+>>>>>>> c49dd7800 (complete pathlib)
+print(f"{psi4_module_loc=}")
+=======
+>>>>>>> a1bc518b9 (remove diagnostic printing)
+
+prefix = Path("@CMAKE_INSTALL_PREFIX@".replace("\\", "/"))
+cmake_install_bindir = "@CMAKE_INSTALL_BINDIR@".replace("\\", "/")
+cmake_install_datadir = "@CMAKE_INSTALL_DATADIR@".replace("\\", "/")
+cmake_install_libdir = "@CMAKE_INSTALL_LIBDIR@".replace("\\", "/")
+pymod_install_libdir = "@PYMOD_INSTALL_LIBDIR@".lstrip("/") 
+full_pymod = (prefix / cmake_install_libdir / pymod_install_libdir / "psi4").resolve()
+full_data = prefix / cmake_install_datadir / "psi4"
+full_bin = prefix / cmake_install_bindir
+rel_data = os.path.relpath(full_data, start=full_pymod)
+rel_bin = os.path.relpath(full_bin, start=full_pymod)
+
+executable = psi4_module_loc.joinpath(rel_bin, "psi4")
+executable_exe = (Path("/opt/anaconda1anaconda2anaconda3") / "Scripts" / "psi4.exe").resolve(strict=False)
+if executable_exe.exists():
+    # Win conda-build generates this unbeknownst to CMake
+    executable = executable_exe
+executable = str(executable.resolve())
+<<<<<<< HEAD
+print(f"{executable=}")
+>>>>>>> 4055a6daa (figure out routing)
 
 prefix = Path(r"@CMAKE_INSTALL_PREFIX@".replace("\\", "/"))
 cmake_install_bindir = r"@CMAKE_INSTALL_BINDIR@".replace("\\", "/")
@@ -56,16 +91,57 @@ if executable_exe.exists():
     executable = executable_exe
 executable = str(executable.resolve())
 
+=======
+
+>>>>>>> a1bc518b9 (remove diagnostic printing)
 data_dir = psi4_module_loc.joinpath(rel_data)
 if "PSIDATADIR" in os.environ.keys():
+<<<<<<< HEAD
+<<<<<<< HEAD
     data_dir = Path(os.path.expanduser(os.environ["PSIDATADIR"]))
 elif "CMAKE_INSTALL_DATADIR" in str(data_dir):
     data_dir = Path(os.path.sep.join([os.path.abspath(os.path.dirname(__file__)), "share", "psi4"]))
+<<<<<<< HEAD
 
 data_dir = data_dir.resolve(strict=False)
 if not data_dir.is_dir():
     raise KeyError(f"Unable to read the Psi4 Python folder - check the PSIDATADIR environmental variable - current value is {str(data_dir)}")
 data_dir = str(data_dir)
+=======
+    data_dir = os.path.expanduser(os.environ["PSIDATADIR"])
+elif "CMAKE_INSTALL_DATADIR" in data_dir:
+    data_dir = os.path.sep.join([os.path.abspath(os.path.dirname(__file__)), "share", "psi4"])
+=======
+    data_dir = Path(os.path.expanduser(os.environ["PSIDATADIR"]))
+elif "CMAKE_INSTALL_DATADIR" in str(data_dir):
+    data_dir = Path(os.path.sep.join([os.path.abspath(os.path.dirname(__file__)), "share", "psi4"]))
+>>>>>>> c49dd7800 (complete pathlib)
+print(f"{data_dir=}")
+
+data_dir = data_dir.resolve(strict=False)
+print(f"{data_dir=}")
+<<<<<<< HEAD
+if not os.path.isdir(data_dir):
+<<<<<<< HEAD
+    alt_data_dir = "/opt/anaconda1anaconda2anaconda3/Library/share/psi4"
+    print(f"{alt_data_dir=}")
+    if os.path.isdir(alt_data_dir):
+        data_dir = alt_data_dir
+    else:
+        raise KeyError(f"Unable to read the Psi4 Python folder - check the PSIDATADIR environmental variable - current value is {data_dir}")
+>>>>>>> 4055a6daa (figure out routing)
+=======
+    raise KeyError(f"Unable to read the Psi4 Python folder - check the PSIDATADIR environmental variable - current value is {data_dir}")
+>>>>>>> 4271ab27c (more paths)
+=======
+=======
+
+data_dir = data_dir.resolve(strict=False)
+>>>>>>> a1bc518b9 (remove diagnostic printing)
+if not data_dir.is_dir():
+    raise KeyError(f"Unable to read the Psi4 Python folder - check the PSIDATADIR environmental variable - current value is {str(data_dir)}")
+data_dir = str(data_dir)
+>>>>>>> c49dd7800 (complete pathlib)
 
 # Init core
 from . import core
@@ -81,7 +157,15 @@ if "PSI_SCRATCH" in os.environ.keys():
 
 core.set_datadir(data_dir)
 del cmake_install_bindir, cmake_install_datadir, cmake_install_libdir, pymod_install_libdir
+<<<<<<< HEAD
+<<<<<<< HEAD
 del psi4_module_loc, prefix, full_pymod, full_data, full_bin, rel_data, rel_bin, data_dir, executable_exe
+=======
+del psi4_module_loc, prefix, full_pymod, full_data, full_bin, rel_data, rel_bin, data_dir
+>>>>>>> 4271ab27c (more paths)
+=======
+del psi4_module_loc, prefix, full_pymod, full_data, full_bin, rel_data, rel_bin, data_dir, executable_exe
+>>>>>>> 81a2ba32a (more paths)
 
 # Cleanup core at exit
 import atexit

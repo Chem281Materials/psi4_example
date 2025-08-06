@@ -988,8 +988,13 @@ def test_harmonic_analysis_vs_cfour(subject, request):
 @pytest.mark.parametrize(
     "dertype", [
         pytest.param(2, marks=pytest.mark.d2ints),
+<<<<<<< HEAD
         pytest.param(1, marks=pytest.mark.findif),
         pytest.param(0, marks=[pytest.mark.findif, pytest.mark.long]),
+=======
+        1,
+        pytest.param(0, marks=pytest.mark.long),
+>>>>>>> c153ffaf6 (allow d2-less eri to pass tests)
     ], ids=['H_analytic', 'H_by_grad', 'H_by_ene'])
 @pytest.mark.parametrize(
     "subject", [
@@ -1267,7 +1272,10 @@ _cfour_ref['neqh2o'] = {
 #   cfour_FD_PROJECT on         # TOGGLE Hess by findif G, project_rot=True --> V-space (findifproj)
 
 
+<<<<<<< HEAD
 @pytest.mark.findif
+=======
+>>>>>>> c153ffaf6 (allow d2-less eri to pass tests)
 @pytest.mark.d2ints
 def test_nonequilibrium_harmonic_analysis():
     w_right = 3448.7842  # value when rotations allowed to mix in at non-eq geom

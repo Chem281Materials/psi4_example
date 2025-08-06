@@ -761,12 +761,29 @@ void BasisFunctions::compute_functions(std::shared_ptr<BlockOPoints> block) {
         // Make new pointers, gg computes along rows so we need to skip down `nval` rows.
         size_t row_shift = static_cast<size_t>(nvals) * npoints;
         double* phi_start = tmpp + row_shift;
+<<<<<<< HEAD
+<<<<<<< HEAD
 #if psi4_SHGSHELL_ORDERING == LIBINT_SHGSHELL_ORDERING_STANDARD
         const int order = (int)puream_ ? GG_SPHERICAL_CCA : GG_CARTESIAN_CCA;
 #elif psi4_SHGSHELL_ORDERING == LIBINT_SHGSHELL_ORDERING_GAUSSIAN
         const int order = (int)puream_ ? GG_SPHERICAL_GAUSSIAN : GG_CARTESIAN_CCA;
 #else
 #  error "unknown value of macro psi4_SHGSHELL_ORDERING"
+=======
+#if LIBINT2_SHGAUSS_ORDERING == LIBINT_SHGSHELL_ORDERING_STANDARD
+=======
+#if psi4_SHGSHELL_ORDERING == LIBINT_SHGSHELL_ORDERING_STANDARD
+>>>>>>> b19e8ced7 (next steps for Linux)
+        const int order = (int)puream_ ? GG_SPHERICAL_CCA : GG_CARTESIAN_CCA;
+#elif psi4_SHGSHELL_ORDERING == LIBINT_SHGSHELL_ORDERING_GAUSSIAN
+        const int order = (int)puream_ ? GG_SPHERICAL_GAUSSIAN : GG_CARTESIAN_CCA;
+#else
+<<<<<<< HEAD
+#  error "unknown value of macro LIBINT2_SHGAUSS_ORDERING"
+>>>>>>> b6949cf71 (solid harmonics use runtime switchable L2 and compile-time switchable psi4)
+=======
+#  error "unknown value of macro psi4_SHGSHELL_ORDERING"
+>>>>>>> b19e8ced7 (next steps for Linux)
 #endif
 
         // Compute collocation

@@ -126,9 +126,14 @@ jobs:
                         anaconda-project ^
                         anaconda-client ^
                         conda-build ^
+<<<<<<< HEAD
                         m2-sed ^
                         eigen ^
                         libboost-headers ^
+=======
+                        conda-forge::eigen ^
+                        boost-cpp ^
+>>>>>>> eb37f4396 (forgot boost again)
                         conda-verify ^
                         intel-openmp=%MKL_VERSION% ^
                         mkl-devel=%MKL_VERSION% ^
@@ -142,6 +147,7 @@ jobs:
                         pytest=7 ^
                         pytest-xdist ^
                         python=%PYTHON_VERSION% ^
+<<<<<<< HEAD
                         dftd3-python=0.6.0 ^
                         gcp-correction ^
                         gau2grid ^
@@ -151,6 +157,16 @@ jobs:
                         qcengine ^
                         pydantic=1.10.13 ^
                         optking ^
+=======
+                        psi4/label/dev::dftd3 ^
+                        psi4/label/dev::gcp ^
+                        conda-forge::gau2grid ^
+                        conda-forge::libxc ^
+                        psi4/label/testing::libint2=2.7.2 ^
+                        conda-forge::qcelemental ^
+                        conda-forge::qcengine=0.26.0 ^
+                        conda-forge::optking ^
+>>>>>>> 4e59ec279 (deal with no hessian ints)
                         scipy
           which anaconda
           conda list
@@ -268,7 +284,16 @@ jobs:
       - script: |
           set PATH=$(Build.BinariesDirectory)\install\bin;%PATH%
           set PYTHONPATH=$(Build.BinariesDirectory)\install\lib;%PYTHONPATH%
+<<<<<<< HEAD
+<<<<<<< HEAD
           psi4 --test %PYTEST_TYPE%_not_d2ints -n %NUMBER_OF_PROCESSORS%
+=======
+          pytest -v -rws --durations=15 -n %NUMBER_OF_PROCESSORS% -m '%PYTEST_TYPE% and not d2ints' stage/lib/psi4/tests/
+          #psi4 --test %PYTEST_TYPE% -n %NUMBER_OF_PROCESSORS%
+>>>>>>> c153ffaf6 (allow d2-less eri to pass tests)
+=======
+          psi4 --test %PYTEST_TYPE%_not_d2ints -n %NUMBER_OF_PROCESSORS%
+>>>>>>> 73710852b (try again)
         displayName: "Test Psi4 (pytest $(pytest.type))"
         workingDirectory: $(Build.BinariesDirectory)
 

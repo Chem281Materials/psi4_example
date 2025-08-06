@@ -32,7 +32,15 @@ target_compile_definitions(fock
   PRIVATE
     "restrict=${RESTRICT_KEYWORD}"
     $<$<BOOL:${ENABLE_GTFOCK}>:ENABLE_GTFOCK>
+<<<<<<< HEAD
+<<<<<<< HEAD
     psi4_SHGSHELL_ORDERING=${psi4_SHGSHELL_ORDERING}
+=======
+    LIBINT2_SHGAUSS_ORDERING=${LIBINT2_SHGAUSS_ORDERING}
+>>>>>>> b6949cf71 (solid harmonics use runtime switchable L2 and compile-time switchable psi4)
+=======
+    psi4_SHGSHELL_ORDERING=${psi4_SHGSHELL_ORDERING}
+>>>>>>> b19e8ced7 (next steps for Linux)
   )
 
 target_link_libraries(fock

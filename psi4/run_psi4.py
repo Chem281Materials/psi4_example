@@ -121,12 +121,17 @@ Generates a CMake command for building a plugin against this Psi4 installation.
 args, unknown = parser.parse_known_args()
 args = args.__dict__  # Namespace object seems silly
 
+<<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> c49dd7800 (complete pathlib)
 # Figure out paths
 # * some full paths are computed here using the prefix, but all outputs are relative to __file__, so relocatability preserved
 # * note that all path entities are directories except for "executable" that is a file
 executable = Path(__file__).resolve()
 psi4_exe_loc = executable.parent
 
+<<<<<<< HEAD
 prefix = Path(r"@CMAKE_INSTALL_PREFIX@".replace("\\", "/"))
 cmake_install_bindir = r"@CMAKE_INSTALL_BINDIR@".replace("\\", "/")
 cmake_install_datadir = r"@CMAKE_INSTALL_DATADIR@".replace("\\", "/")
@@ -148,6 +153,55 @@ cmake_install_prefix = os.path.commonpath([data_dir, psi4_module_loc, psi4_exe_l
 lib_dir = str(psi4_module_loc.parent)
 bin_dir = str(psi4_exe_loc)
 share_cmake_dir = str(cmake_dir)
+=======
+# Figure out pythonpath
+cmake_install_prefix = os.path.normpath(os.path.dirname(os.path.abspath(__file__)) + os.path.sep + '..')
+print(__file__)
+print(f"{cmake_install_prefix=}")
+lib_dir = os.path.sep.join([cmake_install_prefix, "@CMAKE_INSTALL_LIBDIR@", "@PYMOD_INSTALL_LIBDIR@"])
+print(f"{lib_dir=}")
+>>>>>>> 81a2ba32a (more paths)
+=======
+prefix = Path("@CMAKE_INSTALL_PREFIX@".replace("\\", "/"))
+cmake_install_bindir = "@CMAKE_INSTALL_BINDIR@".replace("\\", "/")
+cmake_install_datadir = "@CMAKE_INSTALL_DATADIR@".replace("\\", "/")
+cmake_install_libdir = "@CMAKE_INSTALL_LIBDIR@".replace("\\", "/")
+pymod_install_libdir = "@PYMOD_INSTALL_LIBDIR@".lstrip("/")
+psi4_install_cmakedir = "@psi4_INSTALL_CMAKEDIR@".replace("\\", "/")
+full_pymod = (prefix / cmake_install_libdir / pymod_install_libdir / "psi4").resolve()
+full_data = prefix / cmake_install_datadir / "psi4"
+full_bin = prefix / cmake_install_bindir
+full_cmake = prefix / psi4_install_cmakedir
+rel_pymod = os.path.relpath(full_pymod, start=full_bin)
+rel_data = os.path.relpath(full_data, start=full_bin)
+rel_cmake = os.path.relpath(full_cmake, start=full_bin)
+
+data_dir = psi4_exe_loc.joinpath(rel_data).resolve()
+psi4_module_loc = psi4_exe_loc.joinpath(rel_pymod).resolve()
+cmake_dir = psi4_exe_loc.joinpath(rel_cmake).resolve()
+cmake_install_prefix = os.path.commonpath([data_dir, psi4_module_loc, psi4_exe_loc, cmake_dir])
+lib_dir = str(psi4_module_loc.parent)
+bin_dir = str(psi4_exe_loc)
+<<<<<<< HEAD
+
+print(f"{prefix=}")
+print(f"{cmake_install_bindir=}")
+print(f"{cmake_install_datadir=}")
+print(f"{cmake_install_libdir=}")
+print(f"{pymod_install_libdir=}")
+print(f"{full_pymod=}")
+print(f" {full_data=}")
+print(f"  {full_bin=}")
+print(f"{rel_pymod=}")
+print(f"{rel_data=}")
+#print(f"{rel_lib=}")
+print(f"{psi4_module_loc=}")
+print(f"      PATH= {bin_dir=}")
+print(f"PYTHONPATH= {lib_dir=}")
+>>>>>>> c49dd7800 (complete pathlib)
+=======
+share_cmake_dir = str(cmake_dir)
+>>>>>>> a1bc518b9 (remove diagnostic printing)
 
 if args["inplace"]:
     # not tested after pathlib adjustments
@@ -195,13 +249,20 @@ if args['plugin_compile']:
         print("""Install "psi4-dev" via `conda install psi4-dev -c psi4[/label/dev]`, then reissue command.""")
 
 if args['psiapi_path']:
+<<<<<<< HEAD
     pyexe_dir = os.path.dirname(r"@Python_EXECUTABLE@")
+=======
+    pyexe_dir = os.path.dirname("@Python_EXECUTABLE@")
+>>>>>>> c49dd7800 (complete pathlib)
     print(f"""export PATH={pyexe_dir}:$PATH  # python interpreter\nexport PATH={bin_dir}:$PATH  # psi4 executable\nexport PYTHONPATH={lib_dir}:$PYTHONPATH  # psi4 pymodule""")
     # TODO Py not quite right on conda Windows and Psi include %PREFIX$. but maybe not appropriate for Win anyways
+<<<<<<< HEAD
     sys.exit()
 
 if args['psiapi']:
     print(f"""export PATH={bin_dir}:$PATH PYTHONPATH={lib_dir}:$PYTHONPATH""")
+=======
+>>>>>>> a1bc518b9 (remove diagnostic printing)
     sys.exit()
 
 if args["module"]:

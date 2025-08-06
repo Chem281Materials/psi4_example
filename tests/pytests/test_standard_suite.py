@@ -310,8 +310,13 @@ def test_hf_gradient_default(inp, dertype, basis, subjects, clsd_open_pmols, req
     "dertype",
     [
         pytest.param(2, id="hes2", marks=pytest.mark.d2ints),
+<<<<<<< HEAD
         pytest.param(1, id="hes1", marks=[pytest.mark.nonroutine, pytest.mark.findif]),
         pytest.param(0, id="hes0", marks=[pytest.mark.nonroutine, pytest.mark.findif]),
+=======
+        pytest.param(1, id="hes1", marks=pytest.mark.nonroutine),
+        pytest.param(0, id="hes0", marks=pytest.mark.nonroutine),
+>>>>>>> c153ffaf6 (allow d2-less eri to pass tests)
     ],
 )
 @pytest.mark.parametrize(
@@ -364,8 +369,13 @@ def test_hf_hessian_module(inp, dertype, basis, subjects, clsd_open_pmols, reque
     "dertype",
     [
         pytest.param(2, id="hes2", marks=pytest.mark.d2ints),
+<<<<<<< HEAD
         pytest.param(1, id="hes1", marks=pytest.mark.findif),
         pytest.param(0, id="hes0", marks=[pytest.mark.nonroutine, pytest.mark.findif]),
+=======
+        pytest.param(1, id="hes1"),
+        pytest.param(0, id="hes0", marks=pytest.mark.nonroutine),
+>>>>>>> c153ffaf6 (allow d2-less eri to pass tests)
     ],
 )
 @pytest.mark.parametrize(
@@ -5431,8 +5441,13 @@ def test_svwn_gradient_default(inp, dertype, basis, subjects, clsd_open_pmols, r
     "dertype",
     [
         pytest.param(2, id="hes2", marks=pytest.mark.d2ints),
+<<<<<<< HEAD
         pytest.param(1, id="hes1", marks=[pytest.mark.nonroutine, pytest.mark.findif]),
         pytest.param(0, id="hes0", marks=[pytest.mark.nonroutine, pytest.mark.findif]),
+=======
+        pytest.param(1, id="hes1", marks=pytest.mark.nonroutine),
+        pytest.param(0, id="hes0", marks=pytest.mark.nonroutine),
+>>>>>>> c153ffaf6 (allow d2-less eri to pass tests)
     ],
 )
 @pytest.mark.parametrize(
@@ -5485,8 +5500,13 @@ def test_svwn_hessian_module(inp, dertype, basis, subjects, clsd_open_pmols, req
     "dertype",
     [
         pytest.param(2, id="hes2", marks=pytest.mark.d2ints),
+<<<<<<< HEAD
         pytest.param(1, id="hes1", marks=pytest.mark.findif),
         pytest.param(0, id="hes0", marks=[pytest.mark.nonroutine, pytest.mark.findif]),
+=======
+        pytest.param(1, id="hes1"),
+        pytest.param(0, id="hes0", marks=pytest.mark.nonroutine),
+>>>>>>> c153ffaf6 (allow d2-less eri to pass tests)
     ],
 )
 @pytest.mark.parametrize(

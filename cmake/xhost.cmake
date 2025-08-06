@@ -2,8 +2,12 @@
 if(CMAKE_CXX_COMPILER_ID STREQUAL "Intel")
   option_with_flags(ENABLE_XHOST "Enable processor-specific optimization" ON  "-xHost")
 elseif(CMAKE_CXX_COMPILER_ID STREQUAL "IntelLLVM")
+<<<<<<< HEAD
   # mavx is a ruse for icx that temporarily? doesn't accept xHost. Prevents warning when C & CXX enabled.
   option_with_flags(ENABLE_XHOST "Enable processor-specific optimization" ON  "-xHost" "-mavx")
+=======
+  option_with_flags(ENABLE_XHOST "Enable processor-specific optimization" ON  "-xHost")
+>>>>>>> b19e8ced7 (next steps for Linux)
 elseif(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
   option_with_flags(ENABLE_XHOST "Enable processor-specific optimization" ON  "-march=native")
 elseif(CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
@@ -20,7 +24,10 @@ elseif(CMAKE_CXX_COMPILER_ID STREQUAL "AppleClang")
 elseif(CMAKE_CXX_COMPILER_ID STREQUAL "PGI")
   option_with_flags(ENABLE_XHOST "Enable processor-specific optimization" ON  "-tp=host")
   if (NOT ENABLE_XHOST)
+<<<<<<< HEAD
       # This triggers on code generation for all x86 architectures
+=======
+>>>>>>> b19e8ced7 (next steps for Linux)
       set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -tp=px")
   endif()
 elseif(CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")

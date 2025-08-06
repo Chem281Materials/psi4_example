@@ -357,6 +357,7 @@ def highest_analytic_derivative_available(method: str,
     if dertype == '(auto)':
         raise MissingMethodError(_alternative_methods_message(method, "any", messages=proc_messages, proc=proc))
 
+<<<<<<< HEAD
     if dertype == 2 and p4util.libint2_configuration()["eri"][2] is None and p4util.libint2_configuration()["eri"][0] is not None:
         # If psi4 is build against a Libint without Hessian ERI integrals (["eri"][2] is None), that's
         #   ok, fall back to finite difference. This is the current state of Windows packages from
@@ -366,6 +367,16 @@ def highest_analytic_derivative_available(method: str,
         dertype = 1
         proc_messages[2] = {"method": method, "blame": "Libint2 build"}
         #core.print_out("  Warning: Analytical Hessians not available with this Libint2 library. Falling back to finite difference. Setting `points=5` may be needed for precision.\n")
+=======
+    if dertype == 2 and p4util.libint2_configuration()["eri"][2] is None:
+        dertype = 1
+        proc_messages[2] = {"method": method, "blame": "Libint2 build"}
+<<<<<<< HEAD
+        core.print_out("  Warning: Analytical Hessians not available with this Libint2 library. Falling back to finite difference. Setting `points=5` may be needed for precision.")
+>>>>>>> 4e59ec279 (deal with no hessian ints)
+=======
+        #core.print_out("  Warning: Analytical Hessians not available with this Libint2 library. Falling back to finite difference. Setting `points=5` may be needed for precision.\n")
+>>>>>>> 7062d3270 (another testing fix)
 
     return dertype, proc_messages
 
